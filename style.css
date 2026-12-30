@@ -1,0 +1,226 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #07131e;
+  color: #eee7d6;
+  font: 14px system-ui, -apple-system, sans-serif;
+  --gold: #f3ca83;
+  --line: #263847;
+  overflow-x: hidden;
+}
+header, section, .bar, .views, .layers, nav button, .header-actions, .card-head, .card-actions {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 78px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  gap: 14px;
+}
+.title-wrap { min-width: 0; }
+.compass, small, section, button:hover, nav button.on, .active { color: var(--gold); }
+small { letter-spacing: 2.5px; font-size: 11px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+h1, h2 { font: 600 22px "Songti SC", Georgia, serif; letter-spacing: 1.5px; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button {
+  background: none;
+  border: 0;
+  color: #bfd0d7;
+  font: inherit;
+  cursor: pointer;
+  padding: 8px 13px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.header-actions {
+  margin-left: auto;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.header-actions button, #repo {
+  border: 1px solid #395060;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  color: #d0dfe6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-actions button:hover, #repo:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+main {
+  height: calc(100dvh - 78px);
+  display: grid;
+  grid-template-columns: 244px 1fr;
+}
+aside {
+  border-right: 1px solid var(--line);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+section {
+  letter-spacing: 2px;
+  padding: 0 10px 14px;
+  justify-content: space-between;
+}
+#index-count, footer, .legend {
+  color: #8da5b4;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+nav { flex: 1; display: grid; gap: 2px; }
+nav button {
+  gap: 12px;
+  position: relative;
+  text-align: left;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+}
+nav button:hover, .on, .active { background: #1a2b36; }
+nav button span, .pin {
+  font: 13px Georgia, serif;
+  color: #d6bc8c;
+  border: 1px solid #695e49;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #0b1b27;
+  flex-shrink: 0;
+}
+.on span, .pin.on, #play { background: var(--gold); color: #122130; }
+footer { padding: 14px 0 0; text-align: center; }
+article {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 45%, #153345, #06121e 76%);
+}
+#map { position: absolute; inset: 0; }
+canvas { display: block; touch-action: none; }
+.views, .layers, .bar, #detail, dialog {
+  position: absolute;
+  background: #091925ee;
+  border: 1px solid #304653;
+  border-radius: 10px;
+  padding: 4px;
+}
+.views, .layers { top: 16px; left: 20px; }
+.layers { left: auto; right: 20px; }
+.layers button:before { content: '✓ '; color: #60d6ca; }
+.layers .off:before { content: '○ '; color: #79909b; }
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border-color: #e4bc78;
+  box-shadow: 0 3px 10px #00101b;
+  cursor: pointer;
+}
+.pin:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  height: 12px;
+  border-left: 1px solid #ffda94;
+}
+.pin:hover { background: #584625; }
+.legend {
+  position: absolute;
+  bottom: 88px;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.legend > * {
+  display: inline-block;
+  width: 20px;
+  border-top: 2px dashed var(--gold);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.legend b { border: 2px solid #27b9c7; }
+.legend em { border: 2px solid #658edf; }
+.bar {
+  width: min(690px, 94%);
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.bar strong { min-width: 132px; font-weight: 500; text-align: center; }
+#play { border-radius: 50%; width: 38px; height: 38px; padding: 0; }
+#prev, #next { font-size: 24px; padding: 0 8px; }
+input { min-width: 12px; flex: 1; accent-color: var(--gold); }
+#detail {
+  left: 20px;
+  bottom: 112px;
+  width: 316px;
+  padding: 16px 18px;
+  line-height: 1.65;
+  color: #c4d4db;
+  pointer-events: none;
+}
+#detail b { color: var(--gold); display: block; margin-bottom: 6px; }
+#detail a, #detail button { pointer-events: auto; font-size: 12px; }
+#detail button { padding: 4px 0; float: right; }
+
+dialog {
+  position: fixed;
+  color: #dfeaf0;
+  width: min(600px, 94vw);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 24px;
+  line-height: 1.7;
+}
+dialog::backdrop { background: #020911be; backdrop-filter: blur(6px); }
+a { color: var(--gold); }
+#close { float: right; }
+
+#card { width: min(440px, 94vw); padding: 20px; }
+.card-head { justify-content: space-between; margin-bottom: 12px; }
+.card-head h2 { font-size: 19px; margin: 0; }
+#card img { width: 100%; border-radius: 8px; border: 1px solid #2b4150; display: block; }
+#card p { margin: 10px 0; font-size: 13px; color: #9db4c1; min-height: 20px; word-break: break-all; }
+.card-actions { gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.card-actions button { border: 1px solid #3c5464; color: #e2edf2; padding: 8px 14px; }
+.card-actions button#save { background: var(--gold); border-color: var(--gold); color: #0c1b29; font-weight: 600; }
+.card-actions button:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (max-width: 850px) {
+  header {
+    height: auto;
+    min-height: 64px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .compass { width: 28px; height: 28px; }
+  h1 { font-size: 15px; letter-spacing: 0.3px; }
+  small { font-size: 10px; letter-spacing: 0.8px; }
+  .header-actions { width: 100%; justify-content: flex-end; gap: 6px; margin-left: 0; }
+  .header-actions button, #repo { font-size: 11px; padding: 5px 8px; }
+  main { height: calc(100dvh - 94px); display: flex; flex-direction: column; }
+  aside { padding: 6px; flex: none; border: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav { display: flex; white-space: nowrap; gap: 4px; }
+  nav button { gap: 6px; padding: 5px 8px; font-size: 12px; }
+  nav button span { width: 22px; height: 22px; font-size: 11px; }
+  section, footer { display: none; }
+  article { flex: 1; }
+  button { font-size: 12px; padding: 6px 8px; }
+  .views { top: 10px; left: 8px; }
+  .layers { top: 10px; right: 8px; }
+  .bar { padding: 6px 8px; gap: 2px; bottom: 10px; width: 96%; }
+  .bar strong { font-size: 12px; min-width: 86px; }
+  #play { width: 32px; height: 32px; }
+  .legend { bottom: 64px; font-size: 10px; }
+  #detail { bottom: 84px; left: 3%; width: 94%; font-size: 12px; padding: 10px 12px; }
+  .pin { width: 23px; height: 23px; font-size: 11px; }
+}

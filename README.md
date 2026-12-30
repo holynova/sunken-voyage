@@ -1,0 +1,37 @@
+# Battle for the Sunken Treasure · 3D Route Atlas
+
+[中文说明](./README.zh-CN.md) · **Version `v1.0.0`** · Live Demo (pending verification): `https://tools.xiaosang.cc/sunken-voyage/`
+
+An interactive Three.js 3D spatial study of Shanghai Disneyland's *Pirates of the Caribbean: Battle for the Sunken Treasure*. Inspect all 12 acts from 3D Orbit, Top-Down Plan, or First-Person Boat POV, compare each bend against timestamped 4K ride-through footage, or import the bundled `Sunken-Voyage.glb` directly into Blender.
+
+![Sunken Voyage 3D Route Atlas](./assets/screenshot.png)
+
+## What It Shows
+
+- **Three Camera Modes**: Free 3D orbit, orthographic top-down floor plan, and first-person boat POV riding along the closed flume spline.
+- **12 Timestamped Acts**: Fortress Dock, Barbossa's Waterfront, Skeleton Cavern, Helm Illusion, Plunge to the Deep, Shipwreck Graveyard, Sunken Treasure, Davy Jones's Cabin, Galleon Crossfire, Gun Deck Duel, Reverse Flume Drop, and Shoreline Finale—each linked to 4K ride video timestamps.
+- **Layer & Playback Controls**: Toggle scenery meshes and act pins, scrub across the 120-second compressed voyage at `0.5×–4×` speed, switch Chinese/English UI, and export a 1080px PNG share card with QR code.
+- **Blender-Ready GLB**: Includes [`Sunken-Voyage.glb`](./Sunken-Voyage.glb) with static scene groups ready for glTF 2.0 import.
+
+## Sources & Spatial Boundaries
+
+Reconstructed from public references including the preliminary plan thumbnail (~0:50) in the official behind-the-scenes featurette, Disney Photoblography scene photos, Dark Ride Database notes, and 4K POV footage.
+
+| Aspect | Basis & Limits |
+| --- | --- |
+| Act sequence | Cross-checked across POV footage and photography; 12 acts are this study's grouping. |
+| Plan geometry | Visually fitted closed spline from the preliminary schematic; not to engineering scale. |
+| Elevation | Dive/breach are represented as visual transitions; the reverse drop ramp is exaggerated for clarity. |
+| Boat motion | Gold ribbon traces boat centerline with interpolated yaw; actual dual-rail dispatch is not simulated. |
+
+## Run Locally
+
+```bash
+pnpm install
+pnpm run dev
+pnpm run build
+```
+
+## License
+
+[MIT](./LICENSE)

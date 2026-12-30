@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+  <title>沉落宝藏之战 · 3D 航线图鉴 | Sunken Voyage</title>
+  <meta name="description" content="基于公开资料推演的上海迪士尼《加勒比海盗——沉落宝藏之战》Three.js 三维空间模型：12 幕航线、全景/俯视/乘船视角切换与 4K 实拍定位对照。">
+  <meta property="og:title" content="沉落宝藏之战 · 3D 航线图鉴 | Sunken Voyage">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="用 Three.js 拆解上海迪士尼《加勒比海盗——沉落宝藏之战》的 12 幕水道布局、曲面投影厅与倒退滑落。">
+  <meta property="og:url" content="https://tools.xiaosang.cc/sunken-voyage/">
+  <meta property="og:image" content="https://tools.xiaosang.cc/sunken-voyage/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tools.xiaosang.cc/sunken-voyage/">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cloud.umami.is/script.js" data-domains="tools.xiaosang.cc" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
+</head>
+<body>
+  <header>
+    <svg class="compass" viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="32" cy="32" r="24"/>
+      <circle cx="32" cy="32" r="19" stroke-dasharray="1 4"/>
+      <path d="M32 1 37 26 63 32 37 38 32 63 27 38 1 32 27 26Z"/>
+      <path fill="currentColor" d="M32 1V32L27 26ZM63 32H32L37 26ZM32 63V32L37 38ZM1 32H32L27 38Z"/>
+    </svg>
+    <div class="title-wrap">
+      <small id="eyebrow">上海迪士尼乐园　/　宝藏湾</small>
+      <h1 id="heading">加勒比海盗 · 沉落宝藏之战</h1>
+    </div>
+    <div class="header-actions">
+      <button id="lang" title="Switch language">EN</button>
+      <button id="share">分享</button>
+      <button id="refs">资料与依据 ↗</button>
+      <a id="repo" href="https://github.com/holynova/sunken-voyage" target="_blank" rel="noopener">GitHub · v1.0.0</a>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <section><span id="index-label">航线索引</span> <span id="index-count">12 幕</span></section>
+      <nav aria-label="12 幕航线"></nav>
+      <footer id="disclaimer">根据公开资料推演 · 非等比例</footer>
+    </aside>
+    <article>
+      <div id="map"></div>
+      <div class="views">
+        <button id="all" class="active">立体全景</button>
+        <button id="top">俯视平面</button>
+        <button id="ride">乘船视角</button>
+      </div>
+      <div class="layers">
+        <button id="labels">编号</button>
+        <button id="set">布景</button>
+      </div>
+      <div id="detail" hidden></div>
+      <div class="legend" id="legend"><i></i>航行方向　<b></b>水道　<em></em>曲面影像</div>
+      <div class="bar">
+        <button id="play" aria-label="播放">▶</button>
+        <button id="prev" aria-label="上一幕">‹</button>
+        <strong></strong>
+        <button id="next" aria-label="下一幕">›</button>
+        <input aria-label="航程" type="range" min="0" max="1000" value="0">
+        <button id="speed">1×</button>
+        <button id="home">复位</button>
+      </div>
+    </article>
+  </main>
+  <dialog id="refs-dialog">
+    <button id="close">关闭 ×</button>
+    <h2 id="refs-title">建模依据</h2>
+    <div id="sources"></div>
+  </dialog>
+  <dialog id="card">
+    <div class="card-head">
+      <h2>分享航线图鉴</h2>
+      <button id="card-close" aria-label="关闭">✕</button>
+    </div>
+    <img alt="沉落宝藏之战分享卡片" hidden>
+    <p aria-live="polite"></p>
+    <div class="card-actions">
+      <button id="copy">复制链接</button>
+      <button id="save" disabled>下载 PNG</button>
+      <button id="native" hidden>系统分享</button>
+    </div>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
