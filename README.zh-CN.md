@@ -1,6 +1,6 @@
 # 上海迪士尼｜加勒比海盗——沉落宝藏之战 · 3D 航线图鉴
 
-[English](./README.md) · **版本 `v1.0.0`** · 在线体验（待部署核验）：`https://tools.xiaosang.cc/sunken-voyage/`
+[English](./README.md) · **版本 `v1.0.0`** · **[在线体验 ↗](https://tools.xiaosang.cc/sunken-voyage/)** · [GitHub](https://github.com/holynova/sunken-voyage)
 
 基于公开资料推演的上海迪士尼《加勒比海盗——沉落宝藏之战》Three.js 三维空间研究模型。支持**立体全景、俯视平面、乘船视角**三种模式自由切换，按 12 幕逐段对照 4K 乘船实拍定位，并提供可直接导入 Blender 的 [`Sunken-Voyage.glb`](./Sunken-Voyage.glb)。
 
@@ -39,6 +39,12 @@ pnpm install
 pnpm run dev
 pnpm run build
 ```
+
+## 扫码体验
+
+<img src="./assets/qr.png" width="160" alt="沉落宝藏之战在线体验二维码" />
+
+在线地址：https://tools.xiaosang.cc/sunken-voyage/
 
 ## 开源许可
 
