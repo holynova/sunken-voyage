@@ -30,9 +30,10 @@
     </div>
     <div class="header-actions">
       <button id="lang" title="Switch language">EN</button>
+      <button id="studio">Blender</button>
       <button id="share">分享</button>
       <button id="refs">资料与依据 ↗</button>
-      <a id="repo" href="https://github.com/holynova/sunken-voyage" target="_blank" rel="noopener">GitHub · v1.0.0</a>
+      <a id="repo" href="https://github.com/holynova/sunken-voyage" target="_blank" rel="noopener">GitHub · v1.1.0</a>
     </div>
   </header>
   <main>
@@ -65,6 +66,14 @@
       </div>
     </article>
   </main>
+  <dialog id="gallery" aria-label="Blender">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2>Blender · 5.2</h2>
+    <p id="edition"></p>
+    <img id="still" alt="">
+    <div class="film"><button id="backward" aria-label="Previous">‹</button><select id="shot" aria-label="Camera"></select><button id="forward" aria-label="Next">›</button></div>
+    <a download href="./blender/Voyage.blend" id="download"></a>
+  </dialog>
   <dialog id="refs-dialog">
     <button id="close">关闭 ×</button>
     <h2 id="refs-title">建模依据</h2>

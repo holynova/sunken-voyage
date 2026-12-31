@@ -1,8 +1,12 @@
 # Battle for the Sunken Treasure · 3D Route Atlas
 
-[中文说明](./README.zh-CN.md) · **Version `v1.0.0`** · **[Live Demo ↗](https://tools.xiaosang.cc/sunken-voyage/)** · [GitHub](https://github.com/holynova/sunken-voyage)
+[中文说明](./README.zh-CN.md) · **Version `v1.1.0`** · **[Live Demo ↗](https://tools.xiaosang.cc/sunken-voyage/)** · [GitHub](https://github.com/holynova/sunken-voyage)
 
 An interactive Three.js 3D spatial study of Shanghai Disneyland's *Pirates of the Caribbean: Battle for the Sunken Treasure*. Inspect all 12 acts from 3D Orbit, Top-Down Plan, or First-Person Boat POV, compare each bend against timestamped 4K ride-through footage, or import the bundled `Sunken-Voyage.glb` directly into Blender.
+
+[Download the native Blender model](blender/Voyage.blend) · [Explore the 14 rendered views](blender/renders)
+
+Open Blender in the site header to browse the scenes. The file contains 26 collections and 14 static camera views. The alignment is estimated from public references.
 
 ![Sunken Voyage 3D Route Atlas](./assets/screenshot.png)
 

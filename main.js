@@ -372,3 +372,27 @@ if (import.meta.env.DEV) {
     a.click()
   }
 }
+
+const gallery = $('#gallery')
+const shots = 'Overview Plan Harbor Dining Cave Helm Dive Kraken Treasure Organ Battle Cannons Drop Shore'.split(' ')
+const shot = $('#shot')
+function displayShot(i) {
+  shot.selectedIndex = (i + shots.length) % shots.length
+  $('#still').alt = shot.selectedOptions[0].text
+  $('#still').src = './blender/' + shots[shot.selectedIndex] + '.webp'
+}
+$('#studio').onclick = () => {
+  playing = false
+  update()
+  const en = lang === 'en'
+  $('#edition').textContent = en ? '26 collections · 14 camera views · Estimated layout' : '26 个集合 · 14 个机位 · 航线依据公开资料推演'
+  $('#download').textContent = (en ? 'Download model' : '下载原生模型') + '　.blend · 6.2 MiB'
+  const titles = en ? ['Overview','Plan'] : ['立体全景','俯视平面']
+  shot.replaceChildren(...shots.map((_, i) => new Option(i < 2 ? titles[i] : num(i-2)+' · '+stopName(i-2), i)))
+  displayShot(current + 2)
+  gallery.showModal()
+}
+shot.onchange = () => displayShot(shot.selectedIndex)
+$('#backward').onclick = () => displayShot(shot.selectedIndex - 1)
+$('#forward').onclick = () => displayShot(shot.selectedIndex + 1)
+gallery.onclick = e => { if (e.target === gallery) gallery.close() }
