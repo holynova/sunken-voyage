@@ -90,7 +90,7 @@ J=json.load(open(root+'/path.json'));P=J['p'];ids=J['ids'];N=len(P)
 def smooth(a):a=max(0,min(1,a));return a*a*(3-2*a)
 def route(i,w=0):
  i%=N;x,y=P[i];dx,dy=V(P[(i+1)%N])-V(P[i-1]);a=atan2(dy,dx)
- return x-sin(a)*w,-y-cos(a)*w,-1.64*smooth((i-ids[10]+10)/21)*(1-smooth((i-ids[11]+35)/42))
+ return x-sin(a)*w,-y-cos(a)*w,J['heights'][i]
 grid(water,[[route(i,w) for w in [-2.55,2.55]] for i in range(N+1)],'水面')
 for s in [-1,1]:
  grid(rock,[[(*route(i,s*2.55)[:2],-2.7),route(i,s*2.55)] for i in range(N+1)],'驳岸')
@@ -192,7 +192,7 @@ for i in range(6):
  box(sand,x,22,4.87,3.2,1.12,1.14,'砌体');lantern(x,21.35,3.1)
  for j in range(3):box(sand,x+j-1,22,5.83,.59,.91,.84,'砌体')
 tower(3,23,6.2);tower(24,24,7.7);palm(29,23,6);palm(-1,23,5)
-frame(14,15.35,0,.213)
+frame(14,15.35,1.2,.213)
 for s in [-1,1]:
  for j in range(96):
   x=-11+j*.229;box(pick([wood,oak]),x,3.05*s,.39,.221,1.59,.21)
@@ -201,7 +201,7 @@ for s in [-1,1]:
    if j<90:cable(rope,(x,s*3.64,1.42),(x+2.061,s*3.64,1.42),.052,.33)
    if j%27==0:lantern(x,s*3.64,1.6)
 section('01C · 游船')
-frame(14,15.35,0,.213)
+frame(14,15.35,1.2,.213)
 for s in [-1,1]:
  for j in range(10):box(oak,5,s*1.1,.17+j*.066,4+j*.07,.14,.068)
 for j in range(6):box(wood,3+j*.78,0,.65,.35,2.17,.29)
@@ -224,7 +224,7 @@ island(24,-5,5.4,3.6,3);island(21,11,5.8,1.8,2.1)
 frame(25,2,0,.95)
 for i in range(25):
  a=pi*i/24;ball(rock,4.87*cos(a),u(-.3,.3),5.7*sin(a),1.36,2,1.5,.29)
-frame();frame(21,.45)
+frame();frame(21,-.39)
 for i in range(14):post(iron,-2+i*.31,0,0,.058,4.4)
 for z in [.2,3.7,4.3]:box(wood,0,0,z,5,.33,.24)
 for i in [-1,1]:
@@ -234,13 +234,13 @@ for i in [-1,1]:
  post(bone,i,-.38,.68,.07,1.67)
 lantern(2.5,.3,2)
 section('04 · 幻影船舵')
-frame(4,-2,0,-1.3)
+frame(5.88,-1,-1.26,-pi/2)
 for i in range(20):box(wood,-3+i*.32,0,1,.308,3,.22)
 for j in [-1,1]:post(wood,0,-.4,1,.28,2.36);lantern(j*2,0,1.2)
 for i in range(64):
  a=i*tau/64;c=a+tau/64
- for r in [1.26,1.46]:rod(oak,(r*cos(a),0,3+r*sin(a)),(r*cos(c),0,3+r*sin(c)),.093)
- if i%8==0:rod(wood,(0,0,3),(1.91*cos(a),0,3+1.91*sin(a)),.087);ball(brass,1.46*cos(a),.08,3+1.46*sin(a),.1,.1,.1)
+ for r in [.69,.82]:rod(oak,(r*cos(a),0,3+r*sin(a)),(r*cos(c),0,3+r*sin(c)),.093)
+ if i%8==0:rod(wood,(0,0,3),(1.02*cos(a),0,3+1.02*sin(a)),.087);ball(brass,0.82*cos(a),.08,3+0.82*sin(a),.1,.1,.1)
 rod(brass,(0,-.5,3),(0,.34,3),.31)
 def screen(m,x,y,r,a,l,h):
  grid(m,[[(x+r*sin(a+l*i/100),y+r*cos(a+l*i/100),z) for i in range(101)] for z in [-1,h]],'弧幕')
@@ -311,7 +311,7 @@ for i in range(ids[10]-21,ids[10]+24):
  for s in [-1,1]:
   x,y,z=route(i,3.96*s);ball(rock,x,y,z-.39,u(.6,1.04),.85,u(.92,3.7),.22)
 for i in range(340):
- x,y,z=route(ids[10]+R.randrange(9,18),u(-2.26,2.26));r=u(.03,.145);ball(foam,x,y,z+u(-.15,.08),r,r*1.6,r,0,6)
+ x,y,z=route(ids[10]+R.randrange(17,23),u(-2.26,2.26));r=u(.03,.145);ball(foam,x,y,z+u(-.15,.08),r,r*1.6,r,0,6)
 lamp(-23,10,2,(.08,.58,1),500)
 section('12 · 搁浅海岸')
 island(-3,20,2.4,5,1.2);palm(-3,22,6);chest(-4,18,.5)
@@ -359,6 +359,7 @@ section('03B · 岩洞内壁')
 for i in range(107,171,3):
  for s in [-1,1]:
   x,y,z=route(i,s*4.33)
+  if 17<x<24 and -1<y<4:y=-2.55
   for j in range(3):ball(rock,x,y,j*1.49,1.41,1.35,1.61,.21)
   if i%2:rod(rock,(x,y,4.2),(x,y,u(5,6)),.62,.02)
 section('12B · 岸边植被')
@@ -390,6 +391,21 @@ for s in [-1,1]:
  box(wood,4.27*s,1.33,3.7,.22,2.65,7.5)
  for j in range(5):post(brass,4.24*s,.55+j*.46,.36,.063,6.42)
  lantern(3.94*s,2.61,3.75)
+import gzip
+section('场景地标 · Static vignettes')
+with gzip.open(root+'/props.json.gz') as stream:
+ for name,coords,colors in json.load(stream):
+  points=[(x,-z,y) for x,y,z in zip(*[iter(coords)]*3)]
+  me=D.meshes.new(name);me.from_pydata(points,[],[(i,i+1,i+2) for i in range(0,len(points),3)])
+  attr=me.color_attributes.new(name='Paint',type='FLOAT_COLOR',domain='POINT')
+  attr.data.foreach_set('color',[v for rgb in zip(*[iter(colors)]*3) for v in (*rgb,1.)])
+  mat=D.materials.new(name);mat.use_nodes=True;tr=mat.node_tree;node=tr.nodes.new('ShaderNodeVertexColor');node.layer_name='Paint'
+  tr.links.new(node.outputs[0],tr.nodes.get('Principled BSDF').inputs['Base Color'])
+  me.materials.append(mat);ob=D.objects.new(name,me);col.objects.link(ob)
+lamp(20.5,2.6,3.7,(1,.68,.36),110)
+lamp(6,-1,4.5,(1,.47,.17),120)
+lamp(.6,-10,3,(.21,.71,1),120)
+
 section('光照与镜头')
 def cam(name,p,q,lens,ortho=False):
  c=D.cameras.new(name);o=D.objects.new(name,c);col.objects.link(o);o.location=pt(p);o.rotation_euler=(V(pt(q))-o.location).to_track_quat('-Z','Y').to_euler();c.clip_end=500
@@ -400,16 +416,16 @@ S.camera=cam('Overview',(17,98,114),(1,-2,1),124,True)
 cam('Plan',(1,-2,146),(1,-2,0),130,True)
 cam('Battle',(-10,-6,3.4),(-21,-20,5.25),20)
 cam('Treasure',(-6.4,-21,3.5),(0,-22,1.46),25)
-cam('Harbor',(26,15,2.3),(13,22,3.12),24)
+cam('Harbor',(26,15,3.5),(13,22,3.12),24)
 cam('Kraken',(8,-26,2.7),(17,-23,3.47),21)
 cam('Dining',(33,10,1.85),(39,5,2.87),22)
 cam('Cave',(21,5,1.55),(21,0,2.1),19)
-cam('Helm',(9,-1,1.85),(4,-2,2.87),22)
+cam('Helm',(9,-1,1.85),(4,-1,2.46),22)
 cam('Dive',(11,-14,2.2),(14,-21,3.65),20)
 cam('Organ',(-1,-10,2.25),(4,-10,3.4),19)
 cam('Cannons',(-30,-9,2.1),(-35,-7,2.85),19)
-cam('Drop',(-23,9,1.24),(-29,-7,1.65),21)
-cam('Shore',(-10,15,1.72),(-3,20,2.22),22)
+cam('Drop',(-23,9,4.73),(-29,-7,1.65),21)
+cam('Shore',(-10,15,.68),(-3,20,2.22),22)
 for i,name in enumerate(['Overview','Plan','Harbor','Dining','Cave','Helm','Dive','Kraken','Treasure','Organ','Battle','Cannons','Drop','Shore']):
  marker=S.timeline_markers.new(name,frame=i*10+1);marker.camera=D.objects[name]
 S.frame_end=140

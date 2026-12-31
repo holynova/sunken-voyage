@@ -1,4 +1,4 @@
-import * as T from 'three'
+import {landmarks} from './landmarks.js'; import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 export const V=(x,y,z)=>new T.Vector3(x,y,z)
 let root,seed=84
@@ -141,12 +141,12 @@ export function sets(){
  mark('Screens')
  screen(-20,-15,15,2.66,1.45,11,0xe17746)
  screen(6,-20,15,1.19,2.53,10,0x166fc0)
- screen(-4,-13,9,2.7,1.65,7,0x3568a2)
+
  mark('01 Fortress')
  isle(14,24,12,4);box(13,1.94,24,19,4,5,0xbb825a)
  for(let j=0;j<9;j++){box(5+j*2,2,21.45,1.3,2.6,.2,dark);box(5+j*2,2.4,21.27,.72,1.35,.1,gold);box(5+j*2,4.38,21.75,1,.85,1,0xe5b278)}
  tower(3,23,5);tower(24,24,6.5);palm(29,22,5);palm(0,22,4)
- for(let j=-1;j<=1;j+=2)for(let i=0;i<39;i++){let x=3+i*.62,z=13+(x-3)*.217+j*2.43;box(x,.32,z,.6,.36,1.24,i%3?oak:wood,-.2);if(i%5===0){cyl(x,.74,z,.16,1.6,wood);cyl(x,1.65,z,.17,.35,gold)}}
+ for(let j=-1;j<=1;j+=2)for(let i=0;i<39;i++){let x=3+i*.62,z=13+(x-3)*.217+j*2.43;box(x,1.52,z,.6,.36,1.24,i%3?oak:wood,-.2);if(i%5===0){cyl(x,1.94,z,.16,1.6,wood);cyl(x,2.85,z,.17,.35,gold)}}
  mark('02 Restaurant')
  isle(40,7,3,9)
  for(let i=0;i<4;i++){let z=1+i*4;box(40,2,z,4,4,3.9,0xda945d);cyl(40,5,z,3.35,2,red,.1,4).rotation.y=.785;for(let k of [-1,1])box(37.92,2,z+k,.14,1.8,1.16,gold)}
@@ -157,8 +157,8 @@ export function sets(){
  box(22,4,-.4,4.4,.3,.5,wood)
  mark('04 Helm')
  isle(5,2,2,3);ship(3,-2,1,.62,oak,true)
- let wheel=mesh(new T.TorusGeometry(1.5,.14,8,24),gold,5,4,-1);wheel.rotation.y=1.2
- for(let i=0;i<8;i++){let a=i*.785;pole(V(5,4,-1),V(5+.68*Math.cos(a),4+1.86*Math.sin(a),-1-1.75*Math.cos(a)),.088,oak)}
+ let wheel=mesh(new T.TorusGeometry(.78,.084,8,24),gold,5.86,1.46,-1);wheel.rotation.y=Math.PI/2
+ for(let i=0;i<8;i++){let a=i*.785;pole(V(5.86,1.46,-1),V(5.86,1.46+0.93*Math.sin(a),-1-0.93*Math.cos(a)),.088,oak)}
  mark('05 Dive')
  isle(13,-19,3,1.7);ship(14,-19,.15,.52,oak,true)
  mark('06 Wrecks')
@@ -189,6 +189,7 @@ export function sets(){
  isle(-3,20,2,5);palm(-3,21,5);chest(-4,18);ship(-3,23,-1,.28,oak,true)
  mark('Splash')
  for(let i=0;i<65;i++)lump(-22+rand()*4,rand()*.38-1.84,13+rand()*3,.3,.38,.6,0xc7ffff)
+ landmarks({mesh,box,cyl,pole,group,V,chest,mark})
  mark(null);batch(root);return root
 }
 export function boat(){

@@ -20,15 +20,15 @@ export const stops = [
     '骷髅洞窟',
     [21, 5],
     [[16, 7], [10, 5]],
-    '经过海盗遗骸与牢笼，视野从开阔的港口收窄。岩壁遮住下一幕，船沿连续弯道进入暗区。',
+    '牢门外的小狗叼着一串钥匙，铁栏后的骷髅囚犯伸手去够。沿弯道往前看，下一幕的船舵就藏在岩壁后。',
     'Skeleton Cavern',
-    'Passing skeletal pirates and hanging cages, rock walls narrow the view and shield the show building as the boat curves into darkness.'
+    'Look for a dog holding the jail keys just beyond the skeletal prisoners’ reach.'
   ],
   [
     '船舵幻影',
     [9, -1],
     [[14, -5], [17, -10]],
-    '破船的舵轮旁，骷髅变成船长。灯光切换与反射幻象让两个形象看起来占据同一位置。',
+    '闪电过后，破船舵轮旁的骷髅变成了杰克船长。灯光切换与反射幻象让两个形象看起来占据同一位置。',
     'Helm Illusion',
     'Beside a shattered ship’s helm, a skeleton transforms into Captain Jack Sparrow via lighting crossfades and Pepper’s ghost optics.'
   ],
@@ -52,17 +52,17 @@ export const stops = [
     '海底宝藏',
     [-6, -23],
     [[-6, -17]],
-    '金币和宝箱在暖光中出现。近处的实物与远处蓝色海水形成对比，船向宝藏一侧转向。',
+    '宝藏室里，螃蟹在金币堆上挥舞双钳。两名海盗被锁在木枷里，锤头鲨守卫手握长矛。',
     'Sunken Treasure',
-    'Overflowing chests and golden mounds glow against abyssal blue waters as the dual-track system pivots the boat toward the hoard.'
+    'Look for sparring crabs, two pirates in the stocks and a hammerhead sentry guarding the treasure room.'
   ],
   [
     '幽灵船舱',
     [-1, -10],
     [[-2, -5], [-9, -4]],
-    '进入戴维·琼斯所在的船舱，管风琴和机械人偶构成近景。舱门转场后，影像带着船队冲出海面。',
+    '戴维·琼斯坐在管风琴前，触须垂到琴键上。迎面是两排高低错落的琴管。舱门转场后，影像带着船队冲出海面。',
     'Davy Jones’s Cabin',
-    'Inside the Flying Dutchman, the pipe organ and animatronics anchor the foreground before a theatrical surge breaches back to the surface.'
+    'In the cabin, Davy Jones sits at the pipe organ, his tentacles hanging over the keys.'
   ],
   [
     '双舰海战',
@@ -84,7 +84,7 @@ export const stops = [
     '倒退滑落',
     [-23, 9],
     [[-18, 24], [-13, 27], [-8, 23]],
-    '船尾先行，沿斜坡滑落并溅起水花。模型夸大了坡度以便看清，回升位置仅为闭环示意。',
+    '游船先被提升到坡顶，再船尾先行，滑落到低水位。高差视图可查看坡顶和落水点，坡度按示意绘制。',
     'Reverse Flume Drop',
     'Stern-first, the boat slides down a real splashdown ramp. The slope is exaggerated here for legibility; the return lift closes the loop.'
   ],
@@ -92,13 +92,15 @@ export const stops = [
     '岸边尾声',
     [-10, 15],
     [[-11, 11], [-6, 10], [3, 13]],
-    '经过搁浅的小艇和最后的藏宝场景，水道转回站台。结尾有不同的宝藏效果。',
+    '经过装满财宝的小艇后，游船沿回站提升段升到码头高度。结尾有不同的宝藏效果。',
     'Shoreline Finale',
     'Glide past a beached skiff and the final treasure vignette before curving back to the fortress unload platform.'
   ]
 ]
 
 export const refs = [
+  ['Coaster101｜提升段与落差','https://www.coaster101.com/2016/05/17/secrets-behind-shanghai-disneylands-pirates-caribbean/','离站微降、坡顶提升、倒滑和回站提升。高度和位置为示意。','Coaster101 · Lift and drop','Lift photos and drop profile. Heights and positions are estimates.'],
+  ['上海版全程实录｜场景地标','https://www.youtube.com/watch?v=KyunTKFQzL4','牢房、海底鲨鱼、珊瑚礁、螃蟹和木枷。','Shanghai ride-through · Landmarks','Jail, sharks, coral, crabs and prisoners in stocks.'],
   [
     '上海迪士尼度假区｜项目介绍',
     'https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/pirates-of-caribbean',

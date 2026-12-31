@@ -234,3 +234,7 @@ a { color: var(--gold); }
 #shot {background:#102635;color:#f4e5cb;border:1px solid #465c68;border-radius:5px;padding:6px;font:inherit}
 #download {display:block;background:var(--gold);padding:10px;text-align:center;border-radius:6px;color:#102131;text-decoration:none}
 @media(max-width:480px){.header-actions{gap:3px;justify-content:space-between}.header-actions button,#repo{padding:5px 4px;font-size:10px}}
+#profile{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);width:min(610px,94%);padding:10px 15px;background:#07131eec;border:1px solid var(--line);border-radius:10px;color:var(--gold);font-size:12px;text-align:center}
+#profile svg{display:block;width:100%;height:66px;cursor:crosshair;overflow:visible}
+#profile:not([hidden])~#detail{bottom:200px}
+@media(max-width:500px){.views button,.layers button{font-size:11px;padding:6px 4px}.layers button:before{content:''!important}.layers button:not(.off){color:var(--gold)}#profile{bottom:67px}}

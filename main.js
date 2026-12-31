@@ -1,3 +1,4 @@
+import { heading, rideSeconds, elevation } from './camera.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { V, sets, boat } from './model.js'
@@ -30,22 +31,7 @@ grid.material.opacity = 0.21
 grid.position.y = -2.3
 scene.add(grid)
 
-const points = [], idx = []
-for (const [, p, extras] of stops) {
-  idx.push(points.length)
-  for (const [x, z] of [p, ...extras]) points.push(V(x, 0, z))
-}
-const path = new T.CatmullRomCurve3(points, true)
-const N = points.length
-path.arcLengthDivisions = 3000
-const lengths = path.getLengths(N * 100)
-const times = idx.map(i => lengths[i * 100] / lengths.at(-1))
-
-function pos(t) {
-  const p = path.getPointAt((t + 1) % 1)
-  p.y = t < times[9] ? 0 : -1.64 * T.MathUtils.smoothstep(p.z, 4, 14) * (1 - T.MathUtils.smoothstep(t, times[10] + 0.035, times[11] + 0.035))
-  return p
-}
+import {path, times, pos} from './track.js'
 function side(t) {
   const d = path.getTangentAt(t % 1)
   return V(d.z, 0, -d.x)
@@ -69,6 +55,20 @@ function strip(offset, w, c, y) {
 strip(0, 5.65, 0x0c2737, -0.18)
 strip(0, 4.92, 0x116071, -0.08)
 strip(0, 4, 0x10788a, -0.04)
+// Retaining walls follow both graded banks rather than floating above the floor.
+for (const k of [-1,1]) {
+ const xyz=[], faces=[]
+ for(let i=0;i<=1100;i++){
+   const p=pos(i/1100).addScaledVector(side(i/1100),k*2.75)
+   xyz.push(p.x,p.y-.18,p.z,p.x,-2.38,p.z)
+   const j=i*2
+   if(i) faces.push(j-2,j-1,j,j,j-1,j+1)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setIndex(faces)
+ scene.add(new T.Mesh(g,new T.MeshBasicMaterial({color:0x254956,side:T.DoubleSide})))
+}
+const guideStart = scene.children.length
 for (const k of [-1, 1]) {
   strip(2.45 * k, 0.085, 0x65dad4, 0)
   strip(2 * k, 0.045, 0x2ea4aa, 0.01)
@@ -94,6 +94,7 @@ for (const [arr, color] of [[lines, 0xffdd8e], [ripples, 0x339eaa]]) {
   scene.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(arr), new T.LineBasicMaterial({ color })))
 }
 strip(0, 0.115, 0xffd078, 0.09)
+scene.children.slice(guideStart).forEach(o => o.userData.guide = true)
 
 const set = sets(), ship = boat()
 ship.name = 'Ride boat'
@@ -183,6 +184,8 @@ function applyLang() {
   document.title = u.title
   $('#eyebrow').textContent = u.eyebrow
   $('#heading').textContent = u.heading
+  $('#grade').textContent = lang==='zh'?'高差':'Slope'
+  $('#profile span').textContent = lang==='zh'?'离站微降　　　　末段提升 → 倒滑 → 回站提升（示意）':'Launch dip · Lift → Reverse drop → Station lift (estimated)'
   $('#lang').textContent = u.langBtn
   $('#share').textContent = u.share
   $('#refs').textContent = u.refs
@@ -245,8 +248,18 @@ function frame() {
 function view(v) {
   collapsed = false
   mode = v
+  if (!$('#profile').hidden) {
+    $('#profile').hidden = true
+    $('#grade').classList.add('off')
+    $('#legend').hidden = false
+    set.visible = previousScenery
+    $('#set').classList.toggle('off',!set.visible)
+  }
   focus = false
   controls.enabled = v !== 'ride'
+  if (v === 'ride') pins.forEach(pin => { pin.style.display = 'none' })
+  grid.visible = v !== 'ride'
+  for (const obj of scene.children) if (obj.userData.guide) obj.visible = v !== 'ride'
   ship.visible = v !== 'ride'
   for (const id of ['all', 'top', 'ride']) $('#' + id).classList.toggle('active', id === v)
   frame()
@@ -259,6 +272,7 @@ function view(v) {
 }
 
 function jump(i) {
+  if (!$('#profile').hidden) view('all')
   collapsed = false
   i = (i + 12) % 12
   t = times[i]
@@ -281,6 +295,7 @@ $('#prev').onclick = () => jump(current - 1)
 $('#next').onclick = () => jump(current + 1)
 $('#play').onclick = () => {
   if (t >= 1) t = 0
+  last = performance.now()
   playing = !playing
   if (playing && focus && mode !== 'ride') view(mode)
   update()
@@ -313,6 +328,26 @@ $('#share').onclick = async () => {
   })
 }
 
+$('#profile polyline').setAttribute('points', Array.from({length:601},(_,i)=>i+','+(49-9*elevation(i/600))).join(' '))
+let previousScenery = true
+$('#grade').onclick = () => {
+  const opening = $('#profile').hidden
+  view('all')
+  if (!opening) return
+  previousScenery = set.visible
+  set.visible = false
+  $('#set').classList.add('off')
+  $('#profile').hidden = false
+  $('#grade').classList.remove('off')
+  $('#legend').hidden = true
+  camera.position.copy(controls.target).add(V(-116,24,18))
+  controls.update()
+}
+$('#profile svg').onclick = e=>{
+ const rect=e.currentTarget.getBoundingClientRect()
+ t=Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width))
+ playing=false;update()
+}
 window.addEventListener('resize', frame)
 applyLang()
 view('all')
@@ -320,27 +355,29 @@ view('all')
 let last = performance.now()
 renderer.setAnimationLoop(now => {
   if (playing) {
-    t = Math.min(1, t + Math.min(0.1, (now - last) / 1000) * speed / 120)
+    t = Math.min(1, t + Math.max(0, Math.min(0.04, (now - last) / 1000)) * speed / (mode === "ride" ? rideSeconds : 120))
     if (t === 1) playing = false
-    update()
+    if (!playing || current !== times.findLastIndex(v => t >= v)) update()
+    else $('input').value = t * 1000
   }
   last = now
-  controls.update()
-  const p = pos(t), d = path.getTangentAt(t % 1)
-  let angle = Math.atan2(d.x, d.z)
-  const aim = [[2, 40, 7], [3, 22, 0], [4, 5, -1], [5, 14, -23], [6, 17, -23], [7, 0, -22], [8, 4, -10], [9, -23, -11], [10, -35, -8], [12, -3, 20]]
-  for (const [n, x, z] of aim) {
-    const weight = 1 - T.MathUtils.smoothstep(Math.abs(t - times[n - 1]), 0.004, 0.033)
-    const delta = Math.atan2(x - p.x, z - p.z) - angle
-    angle += Math.atan2(Math.sin(delta), Math.cos(delta)) * weight
-  }
-  angle += Math.PI * (T.MathUtils.smoothstep(t, times[9] + 0.018, times[10] - 0.012) - T.MathUtils.smoothstep(t, times[10] + 0.013, times[11] - 0.022))
+  if (mode !== "ride") controls.update()
+  const p = pos(t)
+  const angle = heading(t, times)
   ship.position.copy(p)
+  ship.rotation.order = 'YXZ'
   ship.rotation.y = angle
+  const along = path.getTangentAt(t%1)
+  const incline = Math.atan2(pos(t+.004).y-pos(t-.004).y,.008*path.getLength())
+  ship.rotation.x = -incline * (along.x*Math.sin(angle)+along.z*Math.cos(angle))
+  if (!$('#profile').hidden) {
+    $('#cursor').setAttribute('cx',t*600)
+    $('#cursor').setAttribute('cy',49-9*elevation(t))
+  }
   pov.position.copy(p).add(V(0, 1.68, 0))
   pov.lookAt(p.clone().add(V(Math.sin(angle) * 8, 2.55, Math.cos(angle) * 8)))
   camera.updateMatrixWorld()
-  pins.forEach((pin, i) => {
+  if (mode !== "ride") pins.forEach((pin, i) => {
     const v = pos(times[i]).add(V(0, 1.8, 0)).project(camera)
     pin.hidden = !labels || mode === 'ride' || focus || Math.abs(v.x) > 0.98 || Math.abs(v.y) > 0.95
     pin.style.display = pin.hidden ? 'none' : 'grid'
@@ -379,14 +416,14 @@ const shot = $('#shot')
 function displayShot(i) {
   shot.selectedIndex = (i + shots.length) % shots.length
   $('#still').alt = shot.selectedOptions[0].text
-  $('#still').src = './blender/' + shots[shot.selectedIndex] + '.webp'
+  $('#still').src = import.meta.env.DEV ? './blender/renders/'+shots[shot.selectedIndex]+'.png' : './blender/' + shots[shot.selectedIndex] + '.webp'
 }
 $('#studio').onclick = () => {
   playing = false
   update()
   const en = lang === 'en'
-  $('#edition').textContent = en ? '26 collections · 14 camera views · Estimated layout' : '26 个集合 · 14 个机位 · 航线依据公开资料推演'
-  $('#download').textContent = (en ? 'Download model' : '下载原生模型') + '　.blend · 6.2 MiB'
+  $('#edition').textContent = en ? '27 collections · 14 camera views · Estimated layout' : '27 个集合 · 14 个机位 · 航线依据公开资料推演'
+  $('#download').textContent = (en ? 'Download model' : '下载原生模型') + '　.blend · 9.3 MiB'
   const titles = en ? ['Overview','Plan'] : ['立体全景','俯视平面']
   shot.replaceChildren(...shots.map((_, i) => new Option(i < 2 ? titles[i] : num(i-2)+' · '+stopName(i-2), i)))
   displayShot(current + 2)
